@@ -147,36 +147,11 @@ const extraSoftwarePills = [
   "REST & RBAC",
 ];
 
-/* Deterministic QR matrix pattern (21x21 Version 1 QR layout) */
-const qrMatrix = [
-  [1,1,1,1,1,1,1,0,1,0,1,1,0,0,1,1,1,1,1,1,1],
-  [1,0,0,0,0,0,1,0,0,1,0,1,1,0,1,0,0,0,0,0,1],
-  [1,0,1,1,1,0,1,0,1,1,0,0,1,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,0,1,1,0,0,0,1,0,1,1,1,0,1],
-  [1,0,1,1,1,0,1,0,1,0,1,1,0,0,1,0,1,1,1,0,1],
-  [1,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1],
-  [1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1],
-  [0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,0,0,0,0,0,0],
-  [1,0,1,1,0,1,1,1,0,0,1,1,0,1,1,0,1,0,1,1,0],
-  [0,1,1,0,1,0,0,0,1,0,0,1,1,0,0,1,0,1,0,0,1],
-  [1,1,0,1,1,1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,0],
-  [0,1,0,0,1,0,0,1,0,1,0,1,0,0,1,0,0,1,0,1,0],
-  [1,0,1,1,0,1,1,0,1,0,1,1,1,1,0,1,1,1,0,0,1],
-  [0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,1,1,0],
-  [1,1,1,1,1,1,1,0,0,1,1,0,1,1,0,1,0,0,1,0,1],
-  [1,0,0,0,0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1,0],
-  [1,0,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,1,0,1],
-  [1,0,1,1,1,0,1,0,0,1,0,0,1,0,1,0,1,0,0,1,0],
-  [1,0,1,1,1,0,1,0,1,1,0,1,1,1,0,1,1,1,0,1,1],
-  [1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,1,0,1,0,0],
-  [1,1,1,1,1,1,1,0,1,1,0,1,1,0,1,1,0,1,0,1,1],
-];
-
 export default function ArbazCVPage() {
   const [posterMode, setPosterMode] = useState<"full" | "classic">("full");
   const [projectTab, setProjectTab] = useState<"cv" | "all">("cv");
   const [copiedText, setCopiedText] = useState<string | null>(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -463,43 +438,13 @@ export default function ArbazCVPage() {
               {/* Socials + Contact + QR Code */}
               <div className="socials-qr-row">
                 <div className="social-links-grid">
-                  <a
-                    href="https://github.com/Arbaz2000"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-item"
-                  >
-                    <span className="social-icon">GH</span>
-                    <span className="social-label">Arbaz2000</span>
-                  </a>
-
-                  <a
-                    href="https://www.instagram.com/_arbaz_khan007/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-item"
-                  >
-                    <span className="social-icon">IG</span>
-                    <span className="social-label">_arbaz_khan007</span>
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/arbaz-khan-896646136/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="social-item"
-                  >
-                    <span className="social-icon">in</span>
-                    <span className="social-label">Arbaz Khan</span>
-                  </a>
-
                   <button
                     type="button"
                     onClick={() =>
                       handleCopy("khanarbaz27@outlook.com", "Email")
                     }
                     className="social-item interactive-btn"
-                    title="Click to copy email"
+                    title="Click to copy email: khanarbaz27@outlook.com"
                   >
                     <span className="social-icon">@</span>
                     <span className="social-label">
@@ -507,17 +452,54 @@ export default function ArbazCVPage() {
                     </span>
                   </button>
 
+                  <a
+                    href="https://github.com/Arbaz2000"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-item"
+                    title="GitHub: Arbaz2000"
+                  >
+                    <span className="social-icon">GH</span>
+                    <span className="social-label">Arbaz2000</span>
+                  </a>
+
                   <button
                     type="button"
                     onClick={() => handleCopy("+91 7014895485", "Phone number")}
                     className="social-item interactive-btn"
-                    title="Click to copy phone"
+                    title="Click to copy phone: +91 7014895485"
                   >
                     <span className="social-icon">☎</span>
                     <span className="social-label">+91 7014895485</span>
                   </button>
 
-                  <Link href="/resources" className="social-item">
+                  <a
+                    href="https://www.linkedin.com/in/arbaz-khan-896646136/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-item"
+                    title="LinkedIn: Arbaz Khan"
+                  >
+                    <span className="social-icon">in</span>
+                    <span className="social-label">Arbaz Khan</span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/_arbaz_khan007/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-item"
+                    title="Instagram: _arbaz_khan007"
+                  >
+                    <span className="social-icon">IG</span>
+                    <span className="social-label">_arbaz_khan007</span>
+                  </a>
+
+                  <Link
+                    href="/resources"
+                    className="social-item"
+                    title="Dev Lab & Tools"
+                  >
                     <span className="social-icon">⚡</span>
                     <span className="social-label">Dev Lab &amp; Tools</span>
                   </Link>
@@ -531,22 +513,14 @@ export default function ArbazCVPage() {
                   title="Scan or click to open GitHub (@Arbaz2000)"
                   aria-label="GitHub QR Code"
                 >
-                  <svg viewBox="0 0 21 21" shapeRendering="crispEdges">
-                    {qrMatrix.map((row, rIdx) =>
-                      row.map((cell, cIdx) =>
-                        cell ? (
-                          <rect
-                            key={`${rIdx}-${cIdx}`}
-                            x={cIdx}
-                            y={rIdx}
-                            width={1}
-                            height={1}
-                            fill="#1b1b1b"
-                          />
-                        ) : null
-                      )
-                    )}
-                  </svg>
+                  <Image
+                    src="/qr-code.svg"
+                    alt="GitHub QR Code"
+                    width={76}
+                    height={76}
+                    unoptimized
+                    priority
+                  />
                 </a>
               </div>
             </div>
@@ -1590,7 +1564,7 @@ const PosterCanvas = styled.main`
 /* ================= ROW 1: ID CARD + HELLO WORLD ================= */
 const TopRowGrid = styled.div`
   display: grid;
-  grid-template-columns: 1.85fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 20px;
 
   @media (max-width: 900px) {
@@ -1801,22 +1775,27 @@ const IdCard = styled.section`
 
   .socials-qr-row {
     display: grid;
-    grid-template-columns: 1fr 82px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 80px;
+    gap: 14px;
     align-items: center;
-    margin-top: 2px;
+    margin-top: 4px;
+    min-inline-size: 0;
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 16px;
     }
   }
 
   .social-links-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 10px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    min-inline-size: 0;
+    width: 100%;
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       grid-template-columns: 1fr;
     }
   }
@@ -1830,6 +1809,8 @@ const IdCard = styled.section`
     font-size: 11.5px;
     font-weight: 800;
     min-inline-size: 0;
+    width: 100%;
+    max-inline-size: 100%;
     background: transparent;
     border: none;
     padding: 0;
@@ -1858,7 +1839,9 @@ const IdCard = styled.section`
   }
 
   .social-label {
-    overflow: clip;
+    min-inline-size: 0;
+    flex: 1;
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -1867,16 +1850,27 @@ const IdCard = styled.section`
     inline-size: 80px;
     block-size: 80px;
     padding: 4px;
-    background: #ece7dd;
+    background: #ffffff;
     border: 2px solid #232323;
-    border-radius: 6px;
-    display: block;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     justify-self: end;
+    box-shadow: 2px 2px 0 #232323;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 
-    svg {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 4px 0 #232323;
+    }
+
+    img, svg {
       inline-size: 100%;
       block-size: 100%;
       display: block;
+      object-fit: contain;
     }
   }
 `;

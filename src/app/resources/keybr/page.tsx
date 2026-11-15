@@ -133,6 +133,54 @@ const KEYBOARD_ROWS = [
   ["Space"]
 ];
 
+// --- KEYBR ADAPTIVE GENERATOR ALGORITHM ---
+function generateAdaptiveLesson(matrix: Record<string, CharStats>, count: number) {
+  const weights: Record<string, number> = {};
+
+  for (const char of ALPHABET) {
+    const stats = matrix[char] || { hits: 0, misses: 0, totalTime: 0 };
+    const totalAttempts = stats.hits + stats.misses;
+
+    let weight = 1;
+    if (totalAttempts > 0) {
+      const errorRate = stats.misses / totalAttempts;
+      const avgTime = stats.hits > 0 ? Math.min(stats.totalTime / stats.hits, 2000) : 500;
+      const timeFactor = Math.max(0, avgTime - 200) / 200;
+      weight = 1 + errorRate * 12 + timeFactor * 1.5;
+    } else {
+      weight = 2.5; // High priority for unpracticed characters
+    }
+    weights[char] = weight;
+  }
+
+  const wordScores = COMMON_WORDS.map((word) => {
+    let score = 0;
+    const lowerWord = word.toLowerCase();
+    for (const char of lowerWord) {
+      score += weights[char] || 1;
+    }
+    return { word, score };
+  });
+
+  const totalScore = wordScores.reduce((sum, w) => sum + w.score, 0);
+
+  const getRandomWord = () => {
+    let rand = Math.random() * totalScore;
+    for (const item of wordScores) {
+      rand -= item.score;
+      if (rand <= 0) return item.word;
+    }
+    return COMMON_WORDS[0];
+  };
+
+  const words: string[] = [];
+  for (let i = 0; i < count; i++) {
+    words.push(getRandomWord());
+  }
+
+  return words.join(" ");
+}
+
 export default function KeybrPage() {
   // Practice modes: "adaptive" | "words" | "code" | "custom"
   const [practiceMode, setPracticeMode] = useState<"adaptive" | "words" | "code" | "custom">("adaptive");
@@ -144,7 +192,7 @@ export default function KeybrPage() {
   const [showKeyboard, setShowKeyboard] = useState(true);
 
   // Core typing state
-  const [targetText, setTargetText] = useState(() => generateLessonForMode());
+  const [targetText, setTargetText] = useState(() => generateAdaptiveLesson({}, 15));
   const [userInput, setUserInput] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [status, setStatus] = useState<"idle" | "typing" | "finished">("idle");
@@ -161,54 +209,6 @@ export default function KeybrPage() {
   // Typing container ref for scroll & focus
   const typingContainerRef = useRef<HTMLDivElement>(null);
 
-  // --- KEYBR ADAPTIVE GENERATOR ALGORITHM ---
-  const generateAdaptiveLesson = useCallback((matrix: Record<string, CharStats>, count: number) => {
-    const weights: Record<string, number> = {};
-
-    for (const char of ALPHABET) {
-      const stats = matrix[char] || { hits: 0, misses: 0, totalTime: 0 };
-      const totalAttempts = stats.hits + stats.misses;
-
-      let weight = 1;
-      if (totalAttempts > 0) {
-        const errorRate = stats.misses / totalAttempts;
-        const avgTime = stats.hits > 0 ? Math.min(stats.totalTime / stats.hits, 2000) : 500;
-        const timeFactor = Math.max(0, avgTime - 200) / 200;
-        weight = 1 + errorRate * 12 + timeFactor * 1.5;
-      } else {
-        weight = 2.5; // High priority for unpracticed characters
-      }
-      weights[char] = weight;
-    }
-
-    const wordScores = COMMON_WORDS.map((word) => {
-      let score = 0;
-      const lowerWord = word.toLowerCase();
-      for (const char of lowerWord) {
-        score += weights[char] || 1;
-      }
-      return { word, score };
-    });
-
-    const totalScore = wordScores.reduce((sum, w) => sum + w.score, 0);
-
-    const getRandomWord = () => {
-      let rand = Math.random() * totalScore;
-      for (const item of wordScores) {
-        rand -= item.score;
-        if (rand <= 0) return item.word;
-      }
-      return COMMON_WORDS[0];
-    };
-
-    const words: string[] = [];
-    for (let i = 0; i < count; i++) {
-      words.push(getRandomWord());
-    }
-
-    return words.join(" ");
-  }, []);
-
   const generateLessonForMode = useCallback(() => {
     if (practiceMode === "adaptive") {
       return generateAdaptiveLesson(charMatrix, wordCountOption);
@@ -222,7 +222,7 @@ export default function KeybrPage() {
       return customTextInput.trim() || "The quick brown fox jumps over the lazy dog.";
     }
     return "The quick brown fox jumps over the lazy dog.";
-  }, [practiceMode, charMatrix, wordCountOption, customTextInput, generateAdaptiveLesson]);
+  }, [practiceMode, charMatrix, wordCountOption, customTextInput]);
 
   // Load new lesson
   const loadNewLesson = useCallback(() => {
@@ -244,7 +244,7 @@ export default function KeybrPage() {
       return;
     }
     loadNewLesson();
-  }, [practiceMode, wordCountOption]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [practiceMode, wordCountOption, loadNewLesson]);
 
   // Keystroke handler
   const handleTypingKey = useCallback((key: string) => {
